@@ -1,5 +1,8 @@
 import { useImmer } from "use-immer";
 import { Column } from "./components/Column";
+import TestPage from "./TestPage";
+import { Button } from "./components/ui/button";
+import { useNavigate } from "react-router";
 
 function App() {
   const [state, setState] = useImmer({
@@ -7,6 +10,7 @@ function App() {
     inProgress: [],
     completed: [],
   });
+  const navigate = useNavigate();
 
   function addItem(item, arrayTitle, status) {
     setState((draft) => {
@@ -93,6 +97,9 @@ function App() {
             editItem(itemId, "completed", newTitle)
           }
         />
+      </div>
+      <div>
+        <Button onClick={() => navigate("/test")}>Navigate</Button>
       </div>
     </div>
   );
